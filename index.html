@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Week Surprise 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+
+      /* Romantic Background */
+      background: url("https://i.ibb.co/Y3R9W8v/valentine-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Dark overlay for text readability */
+    .overlay {
+      background: rgba(255, 182, 193, 0.55);
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 0, 100, 0.3);
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff0066;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    /* Buttons */
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff0066;
+      color: white;
+      left: 35%;
+      top: 70%;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff0066;
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff0066;
+      left: 55%;
+      top: 70%;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="card">
+    <h1>💖 Happy Valentine Week 💖</h1>
+    <p>
+      You are the most beautiful part of my life 🌹  
+      Will you be my Valentine forever? 💌✨
+    </p>
+
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 🙈</button>h
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // NO button runs away
+    noBtn.addEventListener("mouseover", () => {
+      let x = Math.random() * (window.innerWidth - 150);
+      let y = Math.random() * (window.innerHeight - 150);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // YES button popup
+    yesBtn.addEventListener("click", () => {
+      alert("YAYYYY 💖🥰 I knew you'd say YES! Happy Valentine Week 🌹✨");
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      heart.style.fontSize = Math.random() * 25 + 15 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
